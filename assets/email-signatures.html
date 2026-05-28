@@ -77,7 +77,7 @@
       <div style="font-size: 16px; font-weight: 700; color: #2f2f2f; line-height: 1.2;">John Doe</div>
       <div style="font-size: 13px; color: #2f2f2f; line-height: 1.4; margin-top: 2px;">Account Manager &nbsp;|&nbsp; Liberty Systems</div>
       <div style="font-size: 13px; color: #555; line-height: 1.6; margin-top: 6px;">
-        <a href="tel:8005551234" style="color: #2f2f2f; text-decoration: none;">800.555.1234</a>
+        <a href="tel:+18005551234,,201" style="color: #2f2f2f; text-decoration: none;">800.555.1234 x201</a>
         &nbsp;&middot;&nbsp;
         <a href="https://www.libertysystems.com" style="color: #fa4616; text-decoration: none; font-weight: 600;">libertysystems.com</a>
       </div>
@@ -111,7 +111,7 @@
   <tr>
     <td style="padding-top: 8px; border-top: 2px solid #fa4616;">
       <div style="font-size: 12px; color: #555; line-height: 1.7;">
-        <strong style="color:#2f2f2f;">P</strong>&nbsp;<a href="tel:8005551234" style="color: #2f2f2f; text-decoration: none;">800.555.1234</a>
+        <strong style="color:#2f2f2f;">P</strong>&nbsp;<a href="tel:+18005551234,,201" style="color: #2f2f2f; text-decoration: none;">800.555.1234 x201</a>
         &nbsp;&nbsp;
         <strong style="color:#2f2f2f;">W</strong>&nbsp;<a href="https://www.libertysystems.com" style="color: #fa4616; text-decoration: none;">libertysystems.com</a>
       </div>
@@ -141,7 +141,7 @@
       <div style="font-size: 15px; font-weight: 700; color: #2f2f2f;">John Doe</div>
       <div style="font-size: 12px; color: #555; margin-top: 2px;">Account Manager</div>
       <div style="font-size: 12px; color: #555; margin-top: 8px; line-height: 1.6;">
-        <a href="tel:8005551234" style="color: #2f2f2f; text-decoration: none;">800.555.1234</a>
+        <a href="tel:+18005551234,,201" style="color: #2f2f2f; text-decoration: none;">800.555.1234 x201</a>
         &nbsp;|&nbsp;
         <a href="https://www.libertysystems.com" style="color: #fa4616; text-decoration: none; font-weight: 600;">libertysystems.com</a>
       </div>
@@ -172,7 +172,7 @@
     </td>
     <td style="vertical-align: middle; padding-left: 12px; border-left: 1px solid #e5e5e5;">
       <div style="font-size: 12px; color: #555; line-height: 1.7;">
-        <a href="tel:8005551234" style="color: #2f2f2f; text-decoration: none;">800.555.1234</a>
+        <a href="tel:+18005551234,,201" style="color: #2f2f2f; text-decoration: none;">800.555.1234 x201</a>
       </div>
       <div style="font-size: 12px; line-height: 1.7;">
         <a href="https://www.libertysystems.com" style="color: #fa4616; text-decoration: none; font-weight: 600;">libertysystems.com</a>
@@ -198,6 +198,22 @@
     </ol>
     <p style="font-size: 13px; color: #555; margin-top: 16px;">
       <strong>One note on fonts:</strong> Outlook can't load Proxima Nova over the web, so these use Arial as the closest web-safe fallback. The colors, weights, and spacing all stay on-brand.
+    </p>
+
+    <h2 style="margin-top: 28px;">Phone numbers with extensions</h2>
+    <p style="font-size: 14px; color: #2f2f2f; line-height: 1.7;">
+      The placeholder phone link is built as <code>tel:+18005551234,,201</code> with display text <code>800.555.1234 x201</code>. To customize for each person, change <strong>both</strong> the <code>href</code> and the visible text:
+    </p>
+    <ol style="font-size: 14px; color: #2f2f2f; line-height: 1.7; padding-left: 20px;">
+      <li>Use the full E.164 format in the link: <code>+1</code> + 10-digit number, no dashes, no parentheses, no spaces.</li>
+      <li>Add <strong>two commas</strong> before the extension digits — each comma is a ~2-second pause, so <code>,,</code> gives the auto-attendant ~4 seconds to pick up before the extension is dialed. (One comma works for systems that answer instantly; double-comma is the safer default.)</li>
+      <li>Update the visible text after the number — e.g., <code>x201</code>, <code>ext. 201</code> — to match.</li>
+    </ol>
+    <p style="font-size: 14px; color: #2f2f2f; line-height: 1.7;">
+      Example for extension 215: <code>&lt;a href="tel:+18005551234,,215"&gt;800.555.1234 x215&lt;/a&gt;</code>
+    </p>
+    <p style="font-size: 13px; color: #555; margin-top: 10px;">
+      <strong>Why this format:</strong> mobile dialers (iOS, Android) reliably honor commas as pause characters. The older <code>;ext=201</code> syntax from the RFC is inconsistently supported and is what was likely causing the CEO's issue.
     </p>
   </div>
 
